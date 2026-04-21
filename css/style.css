@@ -1,0 +1,334 @@
+/* ============================================
+   TIME FILLS ALL — P3
+   Aesthetic: editorial / watch-face / geometric
+   Palette: green, orange, off-white, near-black
+   ============================================ */
+
+:root {
+  --green:      #2d6a4f;
+  --orange:     #e07000;
+  --off-white:  #f4f1ec;
+  --near-black: #111110;
+  --rule:       rgba(17, 17, 16, 0.12);
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+}
+
+/* ---- RESET ---- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 17px;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--off-white);
+  color: var(--near-black);
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+/* ---- SELECTION ---- */
+::selection {
+  background: var(--orange);
+  color: var(--off-white);
+}
+
+/* ============================================
+   MASTHEAD / SKETCH
+   ============================================ */
+
+.sketch-wrapper {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-height: 100vh;
+  background: #fff;
+  overflow: hidden;
+  border-bottom: 4px solid var(--near-black);
+}
+
+.sketch-wrapper iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+/* ============================================
+   CONTENT
+   ============================================ */
+
+.content {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 2.5rem 5rem;
+}
+
+/* ============================================
+   HEADER / TITLE
+   ============================================ */
+
+.page-header {
+  margin-bottom: 3.5rem;
+}
+
+.title-band {
+  background-color: var(--green);
+  margin: 0 -2.5rem;
+  padding: 1.5rem 2.5rem;
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 9vw, 6.5rem);
+  letter-spacing: 0.04em;
+  color: var(--off-white);
+  line-height: 1;
+}
+
+/* ============================================
+   LABELS
+   ============================================ */
+
+.label {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 0.6rem;
+}
+
+/* ============================================
+   INTRO / DESCRIPTION
+   ============================================ */
+
+.intro {
+  padding: 3rem 0;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 2.5rem;
+}
+
+.description {
+  font-size: 1.15rem;
+  font-weight: 300;
+  max-width: 56ch;
+  line-height: 1.75;
+}
+
+/* ============================================
+   META ROW
+   ============================================ */
+
+.meta-row {
+  display: flex;
+  gap: 4rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 2.5rem;
+}
+
+.meta-item p:not(.label) {
+  font-size: 1.05rem;
+}
+
+/* ============================================
+   TOOLS LIST
+   ============================================ */
+
+.tools {
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 2.5rem;
+}
+
+.tools ul {
+  list-style: none;
+  padding: 0;
+  columns: 2;
+  column-gap: 3rem;
+}
+
+.tools ul li {
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.95rem;
+  break-inside: avoid;
+}
+
+.tools ul li::before {
+  content: '—';
+  color: var(--orange);
+  margin-right: 0.6rem;
+  font-weight: 400;
+}
+
+/* ============================================
+   IF / THEN INSTRUCTIONS
+   ============================================ */
+
+.instructions {
+  padding-bottom: 3rem;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 3rem;
+}
+
+.if-then-list {
+  list-style: none;
+  padding: 0;
+  counter-reset: step-counter;
+}
+
+.if-then-list li {
+  counter-increment: step-counter;
+  position: relative;
+  padding: 1.4rem 0 1.4rem 3.5rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.97rem;
+  line-height: 1.75;
+}
+
+.if-then-list li::before {
+  content: counter(step-counter, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 1.5rem;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--green);
+  letter-spacing: 0.05em;
+}
+
+.if {
+  display: inline-block;
+  background: var(--orange);
+  color: var(--off-white);
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.1em 0.5em;
+  border-radius: 2px;
+  margin-right: 0.3rem;
+  vertical-align: middle;
+}
+
+.then {
+  display: inline-block;
+  background: var(--green);
+  color: var(--off-white);
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.1em 0.5em;
+  border-radius: 2px;
+  margin: 0 0.3rem;
+  vertical-align: middle;
+}
+
+/* ============================================
+   NAV LINKS
+   ============================================ */
+
+.page-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-link {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  letter-spacing: 0.1em;
+  color: var(--near-black);
+  text-decoration: none;
+  border-bottom: 2px solid var(--orange);
+  padding-bottom: 2px;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.nav-link:hover {
+  color: var(--orange);
+}
+
+/* ============================================
+   TABLET — max-width: 768px
+   ============================================ */
+
+@media (max-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+
+  .content {
+    padding: 0 1.75rem 4rem;
+  }
+
+  .title-band {
+    margin: 0 -1.75rem;
+    padding: 1.25rem 1.75rem;
+  }
+
+  .tools ul {
+    columns: 1;
+  }
+
+  .meta-row {
+    gap: 2.5rem;
+  }
+
+  .sketch-wrapper {
+    aspect-ratio: 1 / 1;
+  }
+}
+
+/* ============================================
+   MOBILE — max-width: 425px
+   ============================================ */
+
+@media (max-width: 425px) {
+  html {
+    font-size: 15px;
+  }
+
+  /* Hide sketch on mobile per assignment spec */
+  .sketch-wrapper {
+    display: none;
+  }
+
+  .content {
+    padding: 0 1.25rem 3rem;
+  }
+
+  .title-band {
+    margin: 0 -1.25rem;
+    padding: 1rem 1.25rem;
+  }
+
+  h1 {
+    font-size: 3rem;
+  }
+
+  .meta-row {
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .if-then-list li {
+    padding-left: 2.75rem;
+  }
+
+  .page-nav {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+}
